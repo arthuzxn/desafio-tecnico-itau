@@ -16,7 +16,7 @@ public class TransacaoService {
     private TransacaoRegistry registry;
 
     public void validarTransacao(TransacaoRequest transacaoRequest){
-        if(transacaoRequest.getValor().compareTo(BigDecimal.ZERO) <= 0){
+        if(transacaoRequest.getValor().compareTo(BigDecimal.ZERO) < 0){
             throw  new IllegalArgumentException("Erro: Isso não é uma transação válida, transações devem ter valores maiores do que 0.");
         }
         if(transacaoRequest.getDataHora().isAfter(OffsetDateTime.now())){
