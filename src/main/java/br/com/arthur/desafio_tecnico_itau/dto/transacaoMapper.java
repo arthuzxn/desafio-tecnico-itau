@@ -7,15 +7,15 @@ import org.springframework.stereotype.Component;
 @Component
 public class transacaoMapper {
 
-    public Transacao map(transacaoDTO transacaoDTO){
+    public Transacao map(TransacaoRequest transacaoDTO){
         Transacao transacao = new Transacao();
         transacao.setValor(transacaoDTO.getValor());
         transacao.setDataHora(transacaoDTO.getDataHora());
         return transacao;
     }
 
-    public transacaoDTO map(Transacao transacao){
-        transacaoDTO transacaoDTO = new transacaoDTO();
+    public TransacaoRequest map(Transacao transacao){
+        TransacaoRequest transacaoDTO = new TransacaoRequest();
         transacaoDTO.setValor(transacao.getValor());
         transacaoDTO.setDataHora(transacao.getDataHora());
         return transacaoDTO;

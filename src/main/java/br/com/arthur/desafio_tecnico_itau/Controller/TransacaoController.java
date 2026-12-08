@@ -1,29 +1,37 @@
 package br.com.arthur.desafio_tecnico_itau.Controller;
 
 import br.com.arthur.desafio_tecnico_itau.Service.TransacaoService;
-import br.com.arthur.desafio_tecnico_itau.dto.transacaoDTO;
+import br.com.arthur.desafio_tecnico_itau.dto.TransacaoRequest;
+import br.com.arthur.desafio_tecnico_itau.model.Transacao;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
-@RequestMapping(name = "/transacao")
+@RequestMapping("/transacao")
 public class TransacaoController {
 
     @Autowired
     private TransacaoService transacaoService;
 
     @PostMapping
-    public ResponseEntity<Void> realizarTransacao(transacaoDTO transacaoRequisicao){
-        transacaoDTO transacaoResposta = transacaoService.realizarTransacao(transacaoRequisicao);
-        return ResponseEntity.ok().build();
+    public ResponseEntity realizarTransacao(@RequestBody @Valid TransacaoRequest transacaoRequest){
+        try{
+            transacaoService.adicionarTransacao(transacaoRequest);
+            return ResponseEntity.status(HttpStatus.CREATED).build();
+        }catch(IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).build();
+        }
     }
 
     @DeleteMapping
-    public ResponseEntity<Void> deletarTransacoes(){
+    public ResponseEntity deletarTransacoes(){
+        transacaoService.deletarTransacoes();
         return ResponseEntity.ok().build();
     }
 }
