@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.List;
 
 @Service
 public class TransacaoService {
@@ -17,7 +16,7 @@ public class TransacaoService {
 
     public void validarTransacao(TransacaoRequest transacaoRequest){
         if(transacaoRequest.getValor().compareTo(BigDecimal.ZERO) < 0){
-            throw  new IllegalArgumentException("Erro: Isso não é uma transação válida, transações devem ter valores maiores do que 0.");
+            throw  new IllegalArgumentException("Erro: Isso não é uma transação válida, transações deve ter valor maior ou igual a 0.");
         }
         if(transacaoRequest.getDataHora().isAfter(OffsetDateTime.now())){
             throw new IllegalArgumentException("Erro: Isso não é uma transação válida, transações não podem acontecer no futuro.");

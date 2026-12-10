@@ -15,12 +15,12 @@ public class TransacaoRegistry {
         listTransacoes.clear();
     }
 
-    // CALCULAR ESTATISTICAS DOS ULTIMOS 60 SEGUNDOS
-    public void limparTransacoes(){
-    }
-
     public void salvarTransacoes(TransacaoRequest transacaoRequest){
         listTransacoes.add(transacaoRequest);
+    }
+
+    public List<TransacaoRequest> listarTransacoes(){
+        return listTransacoes;
     }
 
 }

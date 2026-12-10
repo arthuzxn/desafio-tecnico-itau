@@ -19,4 +19,5 @@ public class TransacaoRequest {
     private BigDecimal valor;
     @NotNull
     private OffsetDateTime dataHora;
+
 }

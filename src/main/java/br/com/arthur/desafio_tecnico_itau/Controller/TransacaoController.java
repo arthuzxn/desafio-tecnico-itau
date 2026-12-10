@@ -2,16 +2,16 @@ package br.com.arthur.desafio_tecnico_itau.Controller;
 
 import br.com.arthur.desafio_tecnico_itau.Service.TransacaoService;
 import br.com.arthur.desafio_tecnico_itau.dto.TransacaoRequest;
-import br.com.arthur.desafio_tecnico_itau.model.Transacao;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver;
 
-import java.util.List;
-
+@Slf4j
 @RestController
 @RequestMapping("/transacao")
 public class TransacaoController {
@@ -23,8 +23,10 @@ public class TransacaoController {
     public ResponseEntity realizarTransacao(@RequestBody @Valid TransacaoRequest transacaoRequest){
         try{
             transacaoService.adicionarTransacao(transacaoRequest);
+            log.info("Transação realizada com sucesso.");
             return ResponseEntity.status(HttpStatus.CREATED).build();
         }catch(IllegalArgumentException e){
+            log.info("Um ou mais parâmetros não aceitos. "+e.getMessage());
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).build();
         }
     }
@@ -32,6 +34,7 @@ public class TransacaoController {
     @DeleteMapping
     public ResponseEntity deletarTransacoes(){
         transacaoService.deletarTransacoes();
+        log.info("Transações deletadas.");
         return ResponseEntity.ok().build();
     }
 }
