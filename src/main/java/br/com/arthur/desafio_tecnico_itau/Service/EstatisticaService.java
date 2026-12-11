@@ -1,8 +1,8 @@
 package br.com.arthur.desafio_tecnico_itau.Service;
 import br.com.arthur.desafio_tecnico_itau.Config.EstatisticaProperties;
 import br.com.arthur.desafio_tecnico_itau.Registry.TransacaoRegistry;
-import br.com.arthur.desafio_tecnico_itau.dto.TransacaoRequest;
 import br.com.arthur.desafio_tecnico_itau.model.EstatisticaDTO;
+import br.com.arthur.desafio_tecnico_itau.model.Transacao;
 import org.springframework.stereotype.Service;
 import java.time.OffsetDateTime;
 import java.util.DoubleSummaryStatistics;
@@ -22,8 +22,7 @@ public class EstatisticaService {
     public EstatisticaDTO estatisticas(){
         OffsetDateTime limite = OffsetDateTime.now().minusSeconds(estatisticaProperties.getSegundos());
 
-        List<TransacaoRequest> transacoes = registry
-                .listarTransacoes()
+        List<Transacao> transacoes = registry.listarTransacoes()
                 .stream()
                 .filter(transacaoRequest -> !transacaoRequest.getDataHora().isBefore(limite))
                 .toList();
@@ -32,7 +31,7 @@ public class EstatisticaService {
             return new EstatisticaDTO(0L, 0.0, 0.0, 0.0, 0.0);
         }
 
-        DoubleSummaryStatistics statistics= transacoes
+        DoubleSummaryStatistics statistics = transacoes
                 .stream()
                 .mapToDouble(t-> t.getValor().doubleValue())
                 .summaryStatistics();
